@@ -1,6 +1,11 @@
-# ScruCheckAI
+<div align="center">
+  <img src="frontend/public/logo.svg" alt="ScruCheck AI Logo" width="280" />
+  <h1>ScruCheck AI</h1>
+  <p><strong>Automated Institutional Question Paper Scrutiny and Hybrid RAG Platform</strong></p>
+  <p>Built for Anna University examination patterns (<code>CAT-1</code>, <code>CAT-2</code>, <code>CAT-3</code>, and <code>University</code>)</p>
+</div>
 
-Automated Institutional Question Paper Scrutiny and Hybrid RAG Platform built for Anna University examination patterns (`CAT-1`, `CAT-2`, `CAT-3`, and `University`).
+---
 
 ## Live Deployment
 
@@ -10,19 +15,44 @@ Automated Institutional Question Paper Scrutiny and Hybrid RAG Platform built fo
 
 ---
 
+## Screenshots
+
+### Light Mode & Dark Mode (Pattern Selection & Document Upload)
+
+| Light Mode (Mint Paper) | Dark Mode (Pure Black Obsidian) |
+| :---: | :---: |
+| <img src="docs/screenshots/dashboard-light.png" alt="ScruCheck AI Light Mode Dashboard" width="100%" /> | <img src="docs/screenshots/dashboard-dark.png" alt="ScruCheck AI Dark Mode Dashboard" width="100%" /> |
+
+### Unified 7-Criteria Scrutiny Overview & All-Criteria Health Chart
+
+<img src="docs/screenshots/scrutiny-overview.png" alt="ScruCheck AI Scrutiny Overview and All-Criteria Health Chart" width="100%" />
+
+### Syllabus Coverage & Bloom's Taxonomy Analytics
+
+| Syllabus Alignment & Coverage Pie Chart | Bloom's Target vs. Actual & A1–C2 Breakdown |
+| :---: | :---: |
+| <img src="docs/screenshots/syllabus-coverage.png" alt="Syllabus Alignment and Unit Coverage Pie Chart" width="100%" /> | <img src="docs/screenshots/blooms-analysis.png" alt="Bloom's Taxonomy Distribution and Level Breakdown" width="100%" /> |
+
+### Mobile Responsive View
+
+<div align="center">
+  <img src="docs/screenshots/mobile-view.png" alt="ScruCheck AI Mobile Responsive Scrutiny View" width="320" />
+</div>
+
+---
+
 ## Core Scrutiny Capabilities
 
-ScruCheckAI evaluates uploaded `.pdf` and `.docx` question papers (and optional syllabus documents) across 8 structured criteria:
+ScruCheck AI requires both a Question Paper (`.pdf` / `.docx`) and a Syllabus document (`.pdf` / `.docx`) and evaluates compliance across 7 weighted criteria:
 
-1. **Overview & Unified Punchlist** — Overall scrutiny summary, pass/fail indicators, `Show Flagged Only` filter, and downloadable PDF audit reports.
-2. **Format Compliance** — Validates question counts, part structure, and maximum marks against `CAT-1`, `CAT-2`, `CAT-3`, and `University` templates.
-3. **Mandatory Exam Details** — Checks 8 institutional header fields (subject code, course title, regulation year, semester, etc.) with `Auto`, `2023`, and `2021` regulation enforcement.
-4. **Hybrid RAG Syllabus Alignment** — Ingests syllabus files, generates embeddings with `all-MiniLM-L6-v2` (384-dim), stores/retrieves chunks via `pgvector` (or local simple vector store), and maps each question to syllabus units/topics.
-5. **Mark Distribution & Arithmetic** — Verifies part totals, question marks, and subdivision arithmetic consistency.
-6. **Bloom's Taxonomy (K1–K6)** — Classifies cognitive levels and checks `OR`-choice parity across paired questions.
-7. **Grammar & Clarity Review** — Flags grammatical, spelling, and phrasing issues with technical whitelist awareness and suggested revisions.
-8. **Repetition Risk** — Detects near-duplicate or overlapping questions across the question paper.
-9. **PDF Report Export** — Generates structured scrutiny reports using ReportLab (`/api/v1/reports/download-pdf`).
+1. **Format Compliance (15%)** — Validates question counts, part formulas, maximum marks, duration, and regulation codes against `CAT-1`, `CAT-2`, `CAT-3`, and `University` templates.
+2. **Mandatory Exam Details (10%)** — Checks 8 institutional header fields (Course Code, Course Title, Programme, Branch, Semester, Exam Date / Month & Year, Duration, and Maximum Marks) with `Auto`, `2023`, and `2021` regulation enforcement.
+3. **Hybrid RAG Syllabus Alignment (20%)** — Ingests syllabus units with `all-MiniLM-L6-v2` (384-dim) embeddings into `pgvector` (or local `simple` fallback), maps questions to prescribed units/topics, and visualizes unit coverage via bar and donut charts.
+4. **Mark & Time Distribution (15%)** — Verifies Part A monolithic rules, Part B/C subdivision limits, and subdivision mark arithmetic.
+5. **Bloom's Taxonomy (15%)** — Evaluates cognitive levels (`A1–C2`), checks `Either / Or` choice parity, and tracks UG target distribution (`Category A / B / C`) with Target vs. Actual and level breakdown charts.
+6. **Grammar & Clarity Review (15%)** — Flags spelling, grammar, punctuation, and clarity issues with technical whitelist awareness and suggested revisions.
+7. **Repetition Risk (10%)** — Detects duplicate and high-similarity questions across the paper.
+8. **Overview & PDF Report Export** — Displays a unified 7-criteria weighted compliance score, interactive All-Criteria Health Chart, Unified Scrutiny Punchlist with `Show Flagged Only` filtering, and downloadable ReportLab PDF audit reports (`/api/v1/reports/download-pdf`).
 
 ---
 
@@ -50,14 +80,22 @@ Scru-Check-AI/
 │   │   ├── services/        # Scrutiny, Hybrid RAG, Bloom's, Grammar, Repetition, and PDF services
 │   │   └── main.py          # FastAPI application and /api/v1/* endpoints
 │   ├── patterns/            # Question paper pattern definitions (CAT-1, CAT-2, CAT-3, University)
+│   ├── format_compliance.py # Format checker and unified 7-criteria weighted score calculator
+│   ├── regulation.py        # Institutional regulation year validation
 │   ├── Dockerfile           # Production container for Hugging Face Spaces
 │   ├── packages.txt         # System packages for container builds
 │   ├── pyproject.toml       # Python dependencies (uv / pip)
 │   ├── requirements.txt     # Exported requirements for Docker/Spaces
 │   └── server.py            # Gradio + FastAPI passthrough entrypoint (port 7860)
+├── docs/
+│   └── screenshots/         # Application UI screenshots (light, dark, overview, charts, mobile)
 ├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg      # Monochrome capsule tab icon
+│   │   └── logo.svg         # Official Monochrome Capsule Frame wordmark logo
 │   ├── src/
-│   │   └── App.tsx          # Single-page scrutiny dashboard, uploaders, 8-criteria nav, PDF export
+│   │   ├── App.tsx          # Single-page scrutiny dashboard, uploaders, sticky criteria nav, PDF export
+│   │   └── index.css        # Mint Paper light & Pure Black dark mode tokens
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.ts
@@ -139,7 +177,7 @@ npm run build
 
 - `GET /healthz` — Service and vector/LLM readiness check
 - `GET /api/v1/scrutiny/patterns` — Supported question paper patterns
-- `POST /api/v1/scrutiny/check-format` — Format compliance check
+- `POST /api/v1/scrutiny/check-format` — Full 7-criteria question paper + syllabus scrutiny check
 - `POST /api/v1/scrutiny/extract-syllabus` — Syllabus text extraction
 - `POST /api/v1/scrutiny/check-regulation` — Mandatory exam details & regulation validation
 - `POST /api/v1/syllabus/ingest` — Chunk and embed syllabus into vector store
