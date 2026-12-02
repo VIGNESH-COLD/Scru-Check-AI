@@ -150,8 +150,6 @@ cd C:\Users\vigne\Desktop\Scru-Check-AI\backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-> **Note (Windows `uv`):** If `.\.venv\Scripts\uvicorn` fails with `uv trampoline failed to canonicalize script path` after moving the project folder, invoke Uvicorn via `.\.venv\Scripts\python.exe -m uvicorn ...` or recreate the virtual environment (`Remove-Item .venv -Recurse -Force; uv sync`).
-
 Backend health check: `http://127.0.0.1:8000/healthz`
 
 ### 4. Start the Frontend
